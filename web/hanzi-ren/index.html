@@ -87,6 +87,18 @@ h2{font-size:clamp(28px,4vw,43px);margin:13px 0 9px}
 .quiz .tile{min-height:170px}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 20px;background:#fffaf4;border-top:1px solid #f1e6d7}
 .footer span{font-size:13px;color:var(--muted);font-weight:850}
+
+.origin-grid{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin:18px 0}
+.origin-card{background:#fff;border:2px solid #f0e5d7;border-radius:20px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;min-width:0}
+.origin-card svg{width:100%;height:155px}
+.origin-card b{font-size:16px}.origin-card small{font-size:12px;color:var(--muted);line-height:1.4}
+.origin-arrow{font-size:25px;color:#d29b4c;font-weight:950}
+.origin-grid.play .origin-card{animation:originGlow .85s ease both}
+.origin-grid.play .origin-card:nth-child(1){animation-delay:0s}
+.origin-grid.play .origin-card:nth-child(3){animation-delay:.9s}
+.origin-grid.play .origin-card:nth-child(5){animation-delay:1.8s}
+@keyframes originGlow{0%{transform:scale(.97);border-color:#f0e5d7;background:#fff}45%{transform:scale(1.04);border-color:#e97860;background:#fff4e5}100%{transform:scale(1);border-color:#f0e5d7;background:#fff}}
+@media(max-width:760px){.origin-grid{grid-template-columns:1fr;gap:7px}.origin-card{display:grid;grid-template-columns:95px 1fr;grid-template-rows:auto auto;text-align:left;align-items:center}.origin-card svg{grid-row:1/3;height:90px}.origin-arrow{transform:rotate(90deg);text-align:center;font-size:19px}}
 @media(max-width:760px){
  .app{padding:12px}.lesson,.slide{min-height:640px}.slide{padding:19px}.hero,.two-col,.practice-layout{grid-template-columns:1fr}.hero-art{min-height:220px}.family{max-height:230px}.glyph-card{min-height:240px}.glyph-svg{height:230px}.practice-layout{gap:12px}.pad-wrap{min-height:360px}.pad{min-height:270px}.grid3{gap:8px}.tile{min-height:125px;padding:12px 5px}.word-grid{grid-template-columns:repeat(2,1fr)}
 }
@@ -122,12 +134,49 @@ h2{font-size:clamp(28px,4vw,43px);margin:13px 0 9px}
  <div class="note">亲子任务：让孩子指一指家里的每个人，说说他们是谁。家长自然补充：“爸爸是人。”</div><div class="parent" id="p1">尽量使用真实家庭照片。不要连续提问考孩子，重点是把“人”与生活中的人物联系起来。</div>
 </section>
 <section class="slide" data-step="2">
- <div class="eyebrow">第二站 · 发现字形</div><h2>汉字「人」长什么样？</h2><p class="lead">这个字读作 rén，表示人。先整体观察，不用急着写。</p>
+ <div class="eyebrow">第二站 · 追根溯源</div><h2>古人怎么把「人」画出来？</h2>
+ <p class="lead">很久很久以前，还没有今天这样的方块字。古人观察一个侧身站立的人，把看到的样子画成简单的符号。这种根据事物样子造字的方法，叫作「象形」。</p>
+ <div class="origin-grid" id="originDemo">
+  <div class="origin-card">
+   <svg viewBox="0 0 220 210" role="img" aria-label="侧身站立的人形示意图">
+    <circle cx="103" cy="39" r="23" fill="#f2bd91" stroke="#9a715d" stroke-width="3"/>
+    <path d="M89 65 Q75 89 82 119 Q88 137 102 145" fill="none" stroke="#bd795b" stroke-width="17" stroke-linecap="round"/>
+    <path d="M85 82 Q61 100 58 127" fill="none" stroke="#bd795b" stroke-width="12" stroke-linecap="round"/>
+    <path d="M99 143 Q85 169 78 190 M101 143 Q119 165 132 190" fill="none" stroke="#bd795b" stroke-width="14" stroke-linecap="round"/>
+    <path d="M74 191L65 196 M130 191L143 196" stroke="#26364b" stroke-width="8" stroke-linecap="round"/>
+    <path d="M92 34Q75 18 91 11Q118 3 126 30" fill="none" stroke="#604a42" stroke-width="8" stroke-linecap="round"/>
+   </svg>
+   <b>古人观察</b><small>侧身站立的人形</small>
+  </div>
+  <div class="origin-arrow" aria-hidden="true">→</div>
+  <div class="origin-card">
+   <svg viewBox="0 0 220 210" role="img" aria-label="逐渐简化的古文字线条示意">
+    <path d="M110 23 Q95 60 79 91 Q67 119 45 169" fill="none" stroke="#d58b4c" stroke-width="15" stroke-linecap="round"/>
+    <path d="M110 74 Q124 112 154 169" fill="none" stroke="#d58b4c" stroke-width="15" stroke-linecap="round"/>
+    <path d="M93 37Q105 26 117 38" fill="none" stroke="#d58b4c" stroke-width="8" stroke-linecap="round"/>
+   </svg>
+   <b>形体简化</b><small>保留主要轮廓，逐渐线条化</small>
+  </div>
+  <div class="origin-arrow" aria-hidden="true">→</div>
+  <div class="origin-card">
+   <svg viewBox="0 0 220 210" role="img" aria-label="现代楷书人字">
+    <path d="M110 24 Q105 85 46 176" fill="none" stroke="#e97860" stroke-width="17" stroke-linecap="round"/>
+    <path d="M104 73 Q126 122 177 176" fill="none" stroke="#5598cf" stroke-width="17" stroke-linecap="round"/>
+   </svg>
+   <b>今天的「人」</b><small>楷书：撇、捺</small>
+  </div>
+ </div>
+ <div class="note">记住这个故事：古人不是随便写两条线，而是先观察“人”的样子，再把图画慢慢简化成字。各个时期的古文字形态并不完全一样，这里展示的是帮助理解的示意过程。</div>
+ <div class="button-row" style="display:flex;justify-content:center;margin-top:15px"><button class="btn btn-main" id="originPlay">▶ 听故事，再看一遍</button></div>
+ <div class="parent" id="porigin">给孩子讲：“以前没有人字，古人先画一个侧身站着的人。后来大家写得越来越简单，就慢慢变成今天这个字。”不要说“撇就是腿、捺就是胳膊”，这只是后世笔画形态，不是可以逐笔对应的身体部位。</div>
+</section>
+<section class="slide" data-step="2">
+ <div class="eyebrow">第三站 · 观察今天的字形</div><h2>汉字「人」长什么样？</h2><p class="lead">这个字读作 rén，表示人。先整体观察，不用急着写。</p>
  <div class="two-col"><div class="glyph-card"><svg class="glyph-svg" viewBox="0 0 420 340" role="img" aria-label="汉字人，第一笔撇起笔高于第二笔"><path class="glyph-stroke" d="M207 38 C202 88 155 185 82 272"/><path class="glyph-stroke" d="M213 67 C230 132 280 210 344 272"/></svg></div><div><div style="font-size:30px;font-weight:950">人 · rén <button class="btn btn-soft" id="saychar">🔊 听读音</button></div><p class="lead">观察上面：第一笔撇的起笔更高，向左下方伸展；第二笔捺从上端附近起笔，向右下方伸展。</p><div class="note">小观察：两笔像两条向外伸展的小路。请孩子用手指在空中比一比。</div></div></div>
  <div class="parent" id="p2">这里采用“左撇起笔更高、右捺稍低起笔”的示意字形，方便孩子观察出头和笔画方向。真实书写时以规范字帖和学校书写规范为准。</div>
 </section>
 <section class="slide" data-step="3">
- <div class="eyebrow">第三站 · 触屏写一写</div><h2>用手指或触控笔，画出「人」</h2><p class="lead">先描着灰色笔画走一遍，再试试自己画。大屏幕更适合横过来使用。</p>
+ <div class="eyebrow">第四站 · 触屏写一写</div><h2>用手指或触控笔，画出「人」</h2><p class="lead">先描着灰色笔画走一遍，再试试自己画。大屏幕更适合横过来使用。</p>
  <div class="practice-layout">
   <div class="practice-info"><div class="note"><b>第一笔：撇</b><br>从上方向左下方画。<br><b>第二笔：捺</b><br>从上端附近向右下方画。</div><div class="mode-switch" role="group" aria-label="书写模式"><button class="active" id="traceMode">跟着描</button><button id="freeMode">自己画</button></div><div class="note" id="modeHint">灰色虚线是路线提示。用手指或触控笔沿着它慢慢走。</div><div class="feedback" id="writeFeedback" aria-live="polite">不用写得很像，愿意尝试就很棒！</div></div>
   <div class="pad-wrap"><div class="pad-head"><span>我的小画板</span><span style="color:var(--muted);font-weight:700">触摸 / Apple Pencil / 触控笔</span></div>
@@ -138,7 +187,7 @@ h2{font-size:clamp(28px,4vw,43px);margin:13px 0 9px}
  <div class="parent" id="p3">建议先用手指描一遍，再让孩子自由画线条。3–4岁阶段重点是手眼协调、方向感和握笔兴趣，不以笔画标准或写得像不像评分。不要强迫练字。</div>
 </section>
 <section class="slide" data-step="4">
- <div class="eyebrow">第四站 · 小小挑战</div><h2>谁是「人」？</h2><p class="lead">仔细看一看，点出一个人。</p>
+ <div class="eyebrow">第五站 · 小小挑战</div><h2>谁是「人」？</h2><p class="lead">仔细看一看，点出一个人。</p>
  <div class="quiz"><button class="tile" data-answer="yes"><span class="emoji">🧒</span><strong>小朋友</strong></button><button class="tile" data-answer="no"><span class="emoji">🐶</span><strong>小狗</strong></button><button class="tile" data-answer="no"><span class="emoji">🚗</span><strong>汽车</strong></button></div>
  <div class="feedback" id="quizFeedback">选一个你认为是人的图片吧！</div><div class="note">结束后去家里找一找：还有哪些人？下次在绘本里看到「人」，也认一认。</div><div class="parent" id="p4">答错时给提示，不直接批评。孩子能在不同场景里认出“人”，比能跟读更重要。</div>
 </section>
@@ -150,12 +199,13 @@ h2{font-size:clamp(28px,4vw,43px);margin:13px 0 9px}
  const slides=[...document.querySelectorAll('.slide')],progress=document.getElementById('progress'),counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
  let step=0,soundOn=true,guideOn=true,mode='trace';
  const speak=t=>{if(soundOn&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.82;speechSynthesis.speak(u)}};
- function show(n){step=Math.max(0,Math.min(4,n));slides.forEach((s,i)=>s.classList.toggle('active',i===step));progress.style.width=((step+1)/5*100)+'%';counter.textContent='第 '+(step+1)+' / 5 站';prev.disabled=step===0;next.disabled=step===4;next.textContent=step===4?'完成 ✓':'下一步 →';if(step===3)resizeCanvas();}
+ function show(n){step=Math.max(0,Math.min(5,n));slides.forEach((s,i)=>s.classList.toggle('active',i===step));progress.style.width=((step+1)/6*100)+'%';counter.textContent='第 '+(step+1)+' / 6 站';prev.disabled=step===0;next.disabled=step===5;next.textContent=step===5?'完成 ✓':'下一步 →';if(step===4)resizeCanvas();}
  document.getElementById('start').onclick=()=>show(1);prev.onclick=()=>show(step-1);next.onclick=()=>show(step+1);
  document.getElementById('sound').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'🔊 语音':'🔇 静音';if(!soundOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
  document.getElementById('parents').onclick=()=>document.querySelectorAll('.parent').forEach(x=>x.classList.toggle('show'));
  document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{b.classList.add('selected');speak(b.dataset.person)});
  document.getElementById('saychar').onclick=()=>speak('人，rén');
+ document.getElementById('originPlay').onclick=()=>{document.getElementById('originDemo').classList.remove('play');void document.getElementById('originDemo').offsetWidth;document.getElementById('originDemo').classList.add('play');speak('很久很久以前，古人看到一个侧身站着的人，就把人的样子画下来。这种根据样子造字的方法，叫象形。后来字形越来越简洁，慢慢变成今天的撇和捺。')};
  document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{const f=document.getElementById('quizFeedback');document.querySelectorAll('[data-answer]').forEach(x=>x.classList.remove('selected'));if(b.dataset.answer==='yes'){b.classList.add('selected');f.textContent='答对啦！小朋友是人。⭐';speak('答对啦，小朋友是人。')}else{b.classList.add('selected');f.textContent='再想一想：谁和我们一样，是一个人呢？';speak('再想一想哦')}});
  const canvas=document.getElementById('drawCanvas'),pad=document.getElementById('pad'),ctx=canvas.getContext('2d');let drawing=false,last=null;
  function resizeCanvas(){const r=pad.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(canvas.width&&canvas.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#e97860';ctx.lineWidth=13;if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height);}
@@ -168,7 +218,7 @@ h2{font-size:clamp(28px,4vw,43px);margin:13px 0 9px}
  function setMode(m){mode=m;document.getElementById('traceMode').classList.toggle('active',m==='trace');document.getElementById('freeMode').classList.toggle('active',m==='free');guideOn=m==='trace';document.getElementById('guide').style.display=guideOn?'block':'none';document.getElementById('toggleGuide').textContent=guideOn?'隐藏提示线':'显示提示线';document.getElementById('modeHint').textContent=m==='trace'?'灰色虚线是路线提示。用手指或触控笔沿着它慢慢走。':'现在没有提示线，试着自己画出两笔。';ctx.clearRect(0,0,canvas.width,canvas.height);}
  document.getElementById('traceMode').onclick=()=>setMode('trace');document.getElementById('freeMode').onclick=()=>setMode('free');
  document.getElementById('doneDraw').onclick=()=>{document.getElementById('writeFeedback').textContent='画得真认真！今天完成啦，不用追求一模一样。⭐';speak('画得真认真，今天完成啦。')};
- window.addEventListener('resize',()=>{if(step===3)resizeCanvas()});
+ window.addEventListener('resize',()=>{if(step===4)resizeCanvas()});
  show(0);
 })();
 </script>
