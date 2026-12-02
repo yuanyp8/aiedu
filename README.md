@@ -62,7 +62,14 @@
 
 - [第一阶段课程说明](curriculum/phase-01/README.md)
 - [28 天主题课程计划](curriculum/phase-01/28天课程计划.md)
-- 原有每日教案、汉字、数学、英语知识点及记录模板继续保留，逐步迁移到主题课程中。
+- [Day 1：我是谁？认识身体和“人”](curriculum/phase-01/每日教案/Day-01-认识人.md)
+- [Day 2：身体会做什么？](curriculum/phase-01/每日教案/Day-02-复习人与数量.md)
+
+## 家长记录
+
+- [每日学习记录模板](records/每日学习记录模板.md)
+- [知识点掌握档案模板](records/知识点掌握档案模板.md)
+- [每周总结模板](curriculum/phase-01/每周总结/周总结模板.md)
 
 ## 课程执行方式
 
