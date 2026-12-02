@@ -60,3 +60,4 @@
 
 - [汉字王国：认识「人」](web/hanzi-ren/README.md)
 - [打开交互式网页源码](web/hanzi-ren/index.html)
+- [精品教案与字源说明](web/hanzi-ren/lesson-plan.md)
