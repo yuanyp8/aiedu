@@ -62,8 +62,16 @@
 
 - [第一阶段课程说明](curriculum/phase-01/README.md)
 - [28 天主题课程计划](curriculum/phase-01/28天课程计划.md)
+
+### 已完成的第一周每日教案
+
 - [Day 1：我是谁？认识身体和“人”](curriculum/phase-01/每日教案/Day-01-认识人.md)
 - [Day 2：身体会做什么？](curriculum/phase-01/每日教案/Day-02-复习人与数量.md)
+- [Day 3：感官侦探](curriculum/phase-01/每日教案/Day-03-感官侦探.md)
+- [Day 4：嘴巴会做什么？认识“口”与红色](curriculum/phase-01/每日教案/Day-04-认识口与颜色.md)
+- [Day 5：眼睛和耳朵发现世界](curriculum/phase-01/每日教案/Day-05-眼睛耳朵与蓝色.md)
+- [Day 6：我的身体画像](curriculum/phase-01/每日教案/Day-06-我的身体画像.md)
+- [Day 7：家庭小小博物馆](curriculum/phase-01/每日教案/Day-07-家庭小小博物馆.md)
 
 ## 家长记录
 
