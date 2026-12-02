@@ -2,333 +2,174 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff7e8">
-<title>汉字王国 · 认识「人」</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#fff8eb">
+<title>小小汉字王国 · 认识人</title>
 <style>
-:root{--ink:#26344a;--muted:#718096;--paper:#fffaf0;--cream:#fff2d8;--coral:#f07862;--yellow:#ffd166;--teal:#62c6b5;--blue:#79a9ed;--line:#f0dfc5;--shadow:0 18px 45px rgba(63,72,89,.10)}
+:root{--ink:#26364b;--muted:#718096;--paper:#fff8eb;--card:#fff;--line:#efdfc8;--coral:#e97860;--teal:#57b7a1;--blue:#5598cf;--gold:#f4c65e;--shadow:0 14px 40px rgba(59,68,82,.09)}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 10% 8%,#fff1d7 0,transparent 28%),radial-gradient(circle at 92% 18%,#e6f6f1 0,transparent 25%),var(--paper);color:var(--ink);font-family:"Nunito","PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
-button{font:inherit;cursor:pointer;border:0}
-.app{max-width:1120px;margin:0 auto;padding:22px 22px 38px}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.02em}
-.brand-mark{width:42px;height:42px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;font-size:24px;box-shadow:0 5px 0 #edb84f}
-.brand small{display:block;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.08em}
-.top-actions{display:flex;gap:8px}
-.ghost{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:800}
-.progress-wrap{height:9px;background:#f0e6d6;border-radius:20px;overflow:hidden;margin-bottom:18px}
-.progress{height:100%;width:16.66%;background:linear-gradient(90deg,var(--coral),var(--yellow));border-radius:20px;transition:width .35s ease}
-.lesson{background:rgba(255,255,255,.86);border:1px solid rgba(240,223,197,.9);border-radius:30px;box-shadow:var(--shadow);overflow:hidden;min-height:590px;position:relative}
-.slide{display:none;padding:clamp(22px,4vw,48px);min-height:590px;animation:enter .45s ease both}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 12% 4%,#fff0d1 0,transparent 30%),radial-gradient(circle at 92% 12%,#e4f5ef 0,transparent 27%),var(--paper);color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font:inherit;touch-action:manipulation;cursor:pointer}
+.app{max-width:1180px;margin:auto;padding:clamp(12px,2.5vw,28px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:950;font-size:clamp(17px,2vw,22px)}
+.logo{width:46px;height:46px;border-radius:15px;background:var(--gold);display:grid;place-items:center;font-size:25px;box-shadow:0 4px 0 #dfae49}
+.brand small{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:800}
+.head-actions{display:flex;gap:8px}
+button:focus-visible{outline:3px solid #5598cf;outline-offset:3px}
+.btn{border:0;border-radius:999px;padding:13px 19px;font-weight:900;min-height:48px}
+.btn-main{background:var(--coral);color:white;box-shadow:0 4px 0 #ca614e}
+.btn-soft{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.btn-green{background:#e9f7f2;color:#287b6c}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.progress-shell{height:8px;border-radius:20px;background:#f0e6d7;overflow:hidden;margin-bottom:15px}
+.progress{height:100%;width:20%;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .3s}
+.lesson{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow);overflow:hidden;min-height:610px}
+.slide{display:none;padding:clamp(18px,3vw,38px);min-height:610px;animation:enter .35s ease both}
 .slide.active{display:flex;flex-direction:column}
-@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#d66b54;background:#fff0e9;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:900;width:max-content}
-h1,h2,h3,p{margin-top:0}
-h1{font-size:clamp(36px,6vw,64px);line-height:1.08;margin:18px 0 12px;letter-spacing:-.04em}
-h2{font-size:clamp(28px,4vw,42px);margin:12px 0}
-h3{font-size:21px;margin-bottom:8px}
-.lead{font-size:clamp(17px,2.2vw,21px);line-height:1.7;color:var(--muted);max-width:700px}
-.center{text-align:center;align-items:center}
-.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;flex:1}
-.hero-art{background:linear-gradient(145deg,#fff3d6,#eaf8f4);border-radius:28px;min-height:330px;display:grid;place-items:center;position:relative;overflow:hidden}
-.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.6)}
-.hero-art:before{width:180px;height:180px;top:-50px;right:-35px}.hero-art:after{width:130px;height:130px;bottom:-35px;left:-25px}
-.family-svg{width:min(100%,440px);position:relative;z-index:1;animation:bob 3.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.primary{background:var(--coral);color:#fff;border-radius:999px;padding:15px 24px;font-weight:900;box-shadow:0 6px 0 #d65e4d;transition:transform .15s,box-shadow .15s}
-.primary:active{transform:translateY(4px);box-shadow:0 2px 0 #d65e4d}
-.secondary{background:#e9f7f3;color:#247b70;border-radius:999px;padding:13px 19px;font-weight:900}
-.button-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-.pill-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
-.pill{padding:8px 13px;background:#fff5dd;border:1px solid #f3dfb7;border-radius:999px;font-size:13px;font-weight:800;color:#8d6a2e}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
-.card{background:#fff;border:2px solid #f3eadb;border-radius:22px;padding:18px 14px;text-align:center;transition:.2s;min-height:150px}
-.card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(63,72,89,.08)}
-.card .emoji{font-size:54px;display:block;margin-bottom:7px}
-.card strong{font-size:18px}
-.card p{font-size:13px;color:var(--muted);margin:6px 0 0}
-.note{background:#fff7e6;border:1px dashed #edcf91;border-radius:18px;padding:14px 17px;color:#82622e;line-height:1.65;font-size:14px}
-.character-stage{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;flex:1}
-.glyph-card{background:linear-gradient(145deg,#fff3d6,#fffaf0);border-radius:28px;min-height:330px;display:grid;place-items:center;position:relative}
-.glyph-svg{width:min(100%,330px);height:300px;display:block;overflow:visible;animation:glyphIn .7s cubic-bezier(.2,.8,.2,1) both}.glyph{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:clamp(190px,28vw,300px);font-weight:500;color:#27364c;line-height:1;animation:glyphIn .7s cubic-bezier(.2,.8,.2,1) both}
-@keyframes glyphIn{from{opacity:0;transform:scale(.5) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
-.sound{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--coral);border:1px solid #f2dfd2;font-size:20px;vertical-align:middle;margin-left:8px}
-.stroke-board{background:#fff;border:2px solid #f1e5d4;border-radius:24px;padding:15px}
-.stroke-svg{width:100%;max-height:320px;display:block}
-.stroke{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:18}
-.stroke-left{stroke:#f07862;stroke-dasharray:360;stroke-dashoffset:360}
-.stroke-right{stroke:#4e9cce;stroke-dasharray:360;stroke-dashoffset:360}
-.stroke-left.draw{animation:write 1.25s ease forwards}
-.stroke-right.draw{animation:write 1.25s ease .2s forwards}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{background:#fff0e9;color:#bf634e;padding:8px 13px;border-radius:999px;font-size:13px;font-weight:950;width:max-content}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.06;letter-spacing:-.04em;margin:17px 0 12px}
+h2{font-size:clamp(28px,4vw,43px);margin:13px 0 9px}
+.lead{color:var(--muted);font-size:clamp(16px,2vw,20px);line-height:1.65;max-width:760px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;flex:1}
+.hero-art{background:linear-gradient(145deg,#fff0d2,#e7f7f1);border-radius:25px;min-height:320px;display:grid;place-items:center;padding:15px}
+.family{width:min(100%,420px);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-7px)}}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pill{background:#fff4dc;color:#8e6c32;border:1px solid #f1dfb9;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:850}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}
+.tile{background:#fff;border:2px solid #f0e5d7;border-radius:22px;padding:17px 12px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;transition:.18s;color:var(--ink)}
+.tile:active{transform:scale(.98)}
+.tile.selected{border-color:var(--teal);background:#effaf6}
+.emoji{font-size:clamp(42px,6vw,62px)}
+.tile strong{font-size:18px}
+.tile small{color:var(--muted)}
+.note{background:#fff7e7;border:1px dashed #e8cc92;color:#80632f;border-radius:16px;padding:13px 16px;line-height:1.6;font-size:14px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;flex:1}
+.glyph-card{min-height:340px;background:linear-gradient(145deg,#fff2d6,#fffaf0);border-radius:26px;display:grid;place-items:center;padding:12px}
+.glyph-svg{width:min(100%,350px);height:310px;overflow:visible}
+.glyph-stroke{fill:none;stroke:#26364b;stroke-width:27;stroke-linecap:round;stroke-linejoin:round}
+.stroke-board{background:#fff;border:2px solid #f0e5d7;border-radius:24px;padding:14px}
+.stroke-svg{display:block;width:100%;height:260px;max-height:34vh}
+.animated-stroke{fill:none;stroke-width:18;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:380;stroke-dashoffset:380}
+.animated-stroke.first{stroke:var(--coral)}
+.animated-stroke.second{stroke:var(--blue)}
+.animated-stroke.go{animation:write 1.4s ease forwards}
+.animated-stroke.second.go{animation-delay:.25s}
 @keyframes write{to{stroke-dashoffset:0}}
-.stroke-labels{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:8px}
-.stroke-label{padding:8px 13px;border-radius:999px;font-weight:900;font-size:14px}
-.red{background:#fff0ec;color:#c95745}.blue{background:#eaf5ff;color:#367db5}
-.word-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
-.word{background:#fff;border:2px solid #f1e5d4;border-radius:18px;padding:20px 10px;text-align:center;font-size:clamp(24px,4vw,36px);font-weight:900;color:var(--ink);transition:.2s}
-.word .target{color:var(--coral);display:inline-block;transition:transform .2s}
-.word.found{border-color:var(--teal);background:#effbf7;transform:translateY(-3px)}
-.word.found .target{transform:scale(1.25)}
-.quiz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}
-.quiz-option{background:#fff;border:3px solid #f1e5d4;border-radius:24px;padding:18px 10px;min-height:180px;color:var(--ink);transition:.2s}
-.quiz-option .emoji{font-size:62px;display:block;margin-bottom:8px}
-.quiz-option strong{font-size:19px}
-.quiz-option.correct{border-color:#56b99e;background:#effbf7}
-.quiz-option.wrong{border-color:#f07862;background:#fff2ee;animation:shake .28s}
-@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.feedback{min-height:32px;font-size:18px;font-weight:900;color:#338c76;text-align:center}
-.star{font-size:44px;display:inline-block;animation:pop .45s cubic-bezier(.2,.8,.2,1)}
-@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-.footer-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px;background:#fffaf4;border-top:1px solid #f3eadb}
-.step-count{color:var(--muted);font-weight:800;font-size:13px}
-.parent-panel{display:none;background:#eef8f5;border:1px solid #cce9e0;border-radius:18px;padding:14px 16px;margin-top:14px;color:#346d62;line-height:1.65;font-size:14px}
-.parent-panel.show{display:block}
-.tiny{font-size:13px;color:var(--muted)}
-@media(max-width:720px){
- .app{padding:13px 12px 24px}.topbar{align-items:flex-start}.brand{font-size:14px}.top-actions .ghost{padding:9px 11px;font-size:12px}
- .lesson,.slide{min-height:640px}.slide{padding:22px 18px}.hero-grid,.character-stage{grid-template-columns:1fr}.hero-art{min-height:230px}.family-svg{max-height:240px}
- .cards{gap:8px}.card{padding:13px 8px;min-height:130px}.card .emoji{font-size:42px}
- .word-grid{grid-template-columns:repeat(2,1fr)}.quiz-grid{gap:8px}.quiz-option{min-height:150px;padding:12px 5px}.quiz-option .emoji{font-size:48px}
- .footer-nav{padding:14px}.primary{padding:13px 18px}.glyph-card{min-height:240px}
+.stroke-labels{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:7px}
+.stroke-label{border-radius:999px;padding:8px 12px;font-size:14px;font-weight:950}
+.stroke-label.a{background:#fff0ec;color:#c65c49}.stroke-label.b{background:#eaf5ff;color:#397eae}
+.practice-layout{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(360px,1.1fr);gap:20px;align-items:stretch;flex:1;margin-top:14px}
+.practice-info{display:flex;flex-direction:column;gap:12px}
+.pad-wrap{background:#fff;border:2px solid #eee2d2;border-radius:23px;padding:12px;display:flex;flex-direction:column;min-height:390px}
+.pad-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:900;margin:2px 3px 9px}
+.pad{position:relative;flex:1;min-height:300px;border-radius:15px;background-color:#fffdf8;background-image:linear-gradient(#f2ebdf 1px,transparent 1px),linear-gradient(90deg,#f2ebdf 1px,transparent 1px);background-size:25% 25%;overflow:hidden;touch-action:none}
+.pad svg,.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.pad svg{pointer-events:none}
+.guide-path{fill:none;stroke:#c7c5c0;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:5 8;opacity:.85}
+.pad canvas{touch-action:none;cursor:crosshair}
+.pad-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pad-tools .btn{flex:1;min-width:105px;padding:10px 12px;min-height:45px;font-size:14px}
+.mode-switch{display:flex;gap:6px;background:#f5f0e8;border-radius:999px;padding:4px}
+.mode-switch button{border:0;background:transparent;border-radius:999px;padding:8px 12px;font-weight:850;font-size:13px;color:var(--muted)}
+.mode-switch button.active{background:white;color:var(--ink);box-shadow:0 2px 7px #00000010}
+.feedback{min-height:28px;font-weight:900;color:#318a74;text-align:center;margin-top:8px}
+.parent{display:none;background:#edf8f4;border:1px solid #cce9df;border-radius:15px;padding:12px 15px;color:#326d62;font-size:14px;line-height:1.6;margin-top:12px}
+.parent.show{display:block}
+.word-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.word{border:2px solid #eee2d2;border-radius:18px;background:#fff;padding:19px 8px;font-size:clamp(23px,3vw,34px);font-weight:950;color:var(--ink)}
+.word .target{color:var(--coral)}
+.word.done{border-color:var(--teal);background:#effaf6}
+.quiz{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.quiz .tile{min-height:170px}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 20px;background:#fffaf4;border-top:1px solid #f1e6d7}
+.footer span{font-size:13px;color:var(--muted);font-weight:850}
+@media(max-width:760px){
+ .app{padding:12px}.lesson,.slide{min-height:640px}.slide{padding:19px}.hero,.two-col,.practice-layout{grid-template-columns:1fr}.hero-art{min-height:220px}.family{max-height:230px}.glyph-card{min-height:240px}.glyph-svg{height:230px}.practice-layout{gap:12px}.pad-wrap{min-height:360px}.pad{min-height:270px}.grid3{gap:8px}.tile{min-height:125px;padding:12px 5px}.word-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:761px) and (max-height:800px){
+ .slide{min-height:570px}.lesson{min-height:570px}.pad-wrap{min-height:340px}.pad{min-height:245px}.stroke-svg{height:225px}
 }
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="topbar">
-    <div class="brand"><div class="brand-mark">字</div><div>小小汉字王国<small>PLAY · DISCOVER · REMEMBER</small></div></div>
-    <div class="top-actions">
-      <button class="ghost" id="soundToggle" type="button">🔊 语音</button>
-      <button class="ghost" id="parentToggle" type="button">家长提示</button>
-    </div>
-  </header>
-  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
-  <main class="lesson">
-    <section class="slide active" data-step="0">
-      <div class="hero-grid">
-        <div>
-          <div class="eyebrow">⭐ 汉字启蒙 · 第 01 课</div>
-          <h1>今天认识<br><span style="color:#f07862">「人」</span></h1>
-          <p class="lead">你好，小小探索家！我们去汉字王国找一找：谁是人？再看看「人」字是怎么变出来的。</p>
-          <div class="pill-row"><span class="pill">看一看</span><span class="pill">动一动</span><span class="pill">找一找</span></div>
-          <div class="button-row"><button class="primary" data-next>开始探索 →</button></div>
-        </div>
-        <div class="hero-art">
-          <svg class="family-svg" viewBox="0 0 440 300" role="img" aria-label="一家三口卡通人物">
-            <circle cx="220" cy="145" r="125" fill="#fff" opacity=".55"/>
-            <g transform="translate(68 60)">
-              <circle cx="62" cy="52" r="34" fill="#f2bd91"/><path d="M30 48Q31 8 66 17Q96 22 95 52Q73 29 48 37Z" fill="#604a42"/>
-              <circle cx="50" cy="54" r="4" fill="#29364a"/><circle cx="74" cy="54" r="4" fill="#29364a"/><path d="M54 69Q62 77 72 68" fill="none" stroke="#a85e50" stroke-width="3" stroke-linecap="round"/>
-              <path d="M23 103Q62 80 101 103L112 198H12Z" fill="#79a9ed"/><path d="M25 190L12 230M98 190L110 230" stroke="#34445b" stroke-width="13" stroke-linecap="round"/>
-            </g>
-            <g transform="translate(265 48)">
-              <circle cx="56" cy="55" r="34" fill="#f4c69d"/><path d="M22 55Q12 13 56 12Q98 10 91 57Q77 30 35 38Z" fill="#493a39"/>
-              <circle cx="44" cy="57" r="4" fill="#29364a"/><circle cx="68" cy="57" r="4" fill="#29364a"/><path d="M47 72Q56 80 67 72" fill="none" stroke="#a85e50" stroke-width="3" stroke-linecap="round"/>
-              <path d="M17 108Q56 85 95 108L107 194H5Z" fill="#f07862"/><path d="M24 190L18 228M88 190L98 228" stroke="#34445b" stroke-width="13" stroke-linecap="round"/>
-            </g>
-            <g transform="translate(172 142) scale(.72)">
-              <circle cx="62" cy="52" r="34" fill="#f3c59d"/><path d="M28 49Q27 13 63 17Q92 20 96 50Q72 29 46 37Z" fill="#624c3f"/>
-              <circle cx="50" cy="54" r="4" fill="#29364a"/><circle cx="74" cy="54" r="4" fill="#29364a"/><path d="M53 69Q62 78 72 68" fill="none" stroke="#a85e50" stroke-width="3" stroke-linecap="round"/>
-              <path d="M20 105Q62 82 103 105L112 198H12Z" fill="#62c6b5"/><path d="M25 190L18 230M98 190L105 230" stroke="#34445b" stroke-width="13" stroke-linecap="round"/>
-            </g>
-            <path d="M28 254Q220 226 412 254" fill="none" stroke="#e7c98f" stroke-width="5" stroke-linecap="round"/>
-            <g fill="#ffd166"><path d="M28 35l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z"/><path d="M392 50l4 9 10 1-8 6 2 10-8-5-8 5 2-10-8-6 10-1z"/></g>
-          </svg>
-        </div>
-      </div>
-      <div class="parent-panel">家长提示：先让孩子看人物、说出熟悉的人，不急着出示字卡。今天的目标是建立“人”这个意思，不要求马上记住字形。</div>
-    </section>
-
-    <section class="slide" data-step="1">
-      <div class="eyebrow">第一站 · 先懂意思</div>
-      <h2>谁是「人」？</h2>
-      <p class="lead">爸爸、妈妈和小朋友，都是人。看看下面的朋友，和家长一起说一说。</p>
-      <div class="cards">
-        <button class="card" type="button" data-say="爸爸"><span class="emoji">👨</span><strong>爸爸</strong><p>是一个人</p></button>
-        <button class="card" type="button" data-say="妈妈"><span class="emoji">👩</span><strong>妈妈</strong><p>也是一个人</p></button>
-        <button class="card" type="button" data-say="小朋友"><span class="emoji">🧒</span><strong>小朋友</strong><p>你也是人</p></button>
-      </div>
-      <div class="note">小任务：请孩子指一指照片里的爸爸、妈妈和自己。家长说：“我们都是人。”</div>
-      <div class="parent-panel">家长提示：使用真实家庭照片效果更好。孩子如果只说“爸爸”“妈妈”，家长自然补充“爸爸是人”，不要把它变成问答考试。</div>
-    </section>
-
-    <section class="slide" data-step="2">
-      <div class="eyebrow">第二站 · 发现字形</div>
-      <h2>「人」字长什么样？</h2>
-      <p class="lead">看！这个字读作 <b>rén</b>，表示人。先整体观察它的样子，再来认识两笔。</p>
-      <div class="character-stage">
-        <div class="glyph-card"><svg class="glyph-svg" viewBox="0 0 420 340" role="img" aria-label="汉字人，顶部有起笔出头"><path d="M207 38 C202 88 155 185 82 272" fill="none" stroke="#27364c" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><path d="M201 67 C225 132 280 210 344 272" fill="none" stroke="#27364c" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div>
-          <div style="font-size:20px;font-weight:900;margin-bottom:12px">人 · rén <button class="sound" data-speak="人">▶</button></div>
-          <p class="lead">看到爸爸、妈妈、小朋友时，我们可以想到这个字。</p>
-          <div class="note">小观察：这个字有两笔。上面靠近，下面向两边展开。</div>
-        </div>
-      </div>
-      <div class="parent-panel">家长提示：可以用手指在空中比画，不要求孩子描红。告诉孩子读音和意思即可，不要讲复杂的字源故事。</div>
-    </section>
-
-    <section class="slide" data-step="3">
-      <div class="eyebrow">第三站 · 笔画魔法</div>
-      <h2>两笔，变成「人」！</h2>
-      <p class="lead">先看第一笔，再看第二笔。你也可以按按钮，一笔一笔慢慢看。</p>
-      <div class="character-stage">
-        <div class="stroke-board">
-          <svg class="stroke-svg" viewBox="0 0 420 340" aria-label="人字两笔书写动画">
-            <path d="M210 55L210 300" stroke="#f1eadf" stroke-width="2" stroke-dasharray="5 8"/>
-            <circle cx="207" cy="58" r="9" fill="#ffd166"/>
-            <path id="strokeLeft" class="stroke stroke-left" d="M207 38 C202 88 155 185 82 272"/>
-            <path id="strokeRight" class="stroke stroke-right" d="M201 67 C225 132 280 210 344 272"/>
-          </svg>
-          <div class="stroke-labels"><span class="stroke-label red">第一笔：撇 ↙</span><span class="stroke-label blue">第二笔：捺 ↘</span></div>
-        </div>
-        <div>
-          <h3>跟着笔画看</h3>
-          <p class="lead" style="font-size:17px">撇：从上方向左下方写。<br>捺：从上方向右下方写。</p>
-          <div class="button-row">
-            <button class="primary" id="playStrokes" type="button">▶ 播放两笔</button>
-            <button class="secondary" id="firstStroke" type="button">看第一笔</button>
-            <button class="secondary" id="secondStroke" type="button">看第二笔</button>
-          </div>
-          <p class="tiny">提示：点击播放，可以反复观察笔画出现的顺序。</p>
-        </div>
-      </div>
-      <div class="parent-panel">家长提示：标准笔顺是先撇后捺。动画用于观察，不要求孩子立刻写出来。可以请孩子用手臂在空中画一画。</div>
-    </section>
-
-    <section class="slide" data-step="4">
-      <div class="eyebrow">第四站 · 词语寻宝</div>
-      <h2>这些词语里，藏着「人」</h2>
-      <p class="lead">点一点每张词语卡，找找看哪个字是「人」。</p>
-      <div class="word-grid">
-        <button class="word" type="button">家<span class="target">人</span></button>
-        <button class="word" type="button">大<span class="target">人</span></button>
-        <button class="word" type="button">工<span class="target">人</span></button>
-        <button class="word" type="button"><span class="target">人</span>们</button>
-      </div>
-      <div class="note" id="wordFeedback">小任务：点一张卡，听家长读一读，再找到红色的「人」。</div>
-      <div class="parent-panel">家长提示：先读整个词语，再让孩子观察共同的字。不要要求解释“工人”等词的抽象含义，可以用生活照片补充。</div>
-    </section>
-
-    <section class="slide" data-step="5">
-      <div class="eyebrow">第五站 · 小小挑战</div>
-      <h2>谁是「人」？</h2>
-      <p class="lead">认真看一看，点一点。下面哪个是人？</p>
-      <div class="quiz-grid">
-        <button class="quiz-option" type="button" data-answer="yes"><span class="emoji">🧒</span><strong>小朋友</strong></button>
-        <button class="quiz-option" type="button" data-answer="no"><span class="emoji">🐶</span><strong>小狗</strong></button>
-        <button class="quiz-option" type="button" data-answer="no"><span class="emoji">🚗</span><strong>汽车</strong></button>
-      </div>
-      <div class="feedback" id="quizFeedback">选一个你认为是人的图片吧！</div>
-      <div class="parent-panel">家长提示：让孩子先自己选。选错时不要直接说“不对”，可以提示：“小朋友和我们一样吗？小狗呢？”让孩子重新观察。</div>
-    </section>
-
-    <section class="slide center" data-step="6">
-      <div class="eyebrow">闯关完成 · 认识新朋友</div>
-      <div class="star">⭐</div>
-      <h2>你认识了「人」！</h2>
-      <svg class="glyph-svg" viewBox="0 0 420 340" role="img" aria-label="汉字人"><path d="M207 38 C202 88 155 185 82 272" fill="none" stroke="#f07862" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/><path d="M201 67 C225 132 280 210 344 272" fill="none" stroke="#f07862" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div style="font-size:25px;font-weight:900">rén</div>
-      <p class="lead">回家找一找：家里有哪些人？下次见到他们，想一想今天认识的这个字。</p>
-      <div class="button-row" style="justify-content:center">
-        <button class="primary" id="restart" type="button">再玩一次 ↻</button>
-      </div>
-      <div class="parent-panel">本课目标：理解“人”的意思；初步观察字形和笔顺；能在少量选项中尝试识别。请在明天、3天后、7天后换场景复习。</div>
-    </section>
-  </main>
-  <footer class="footer-nav">
-    <button class="ghost" id="prev" type="button" disabled>← 上一步</button>
-    <span class="step-count" id="stepCount">第 1 / 7 站</span>
-    <button class="primary" id="next" type="button">下一步 →</button>
-  </footer>
+<header>
+ <div class="brand"><div class="logo">字</div><div>小小汉字王国<small>PLAY · TRACE · WRITE</small></div></div>
+ <div class="head-actions"><button class="btn btn-soft" id="sound">🔊 语音</button><button class="btn btn-soft" id="parents">家长提示</button></div>
+</header>
+<div class="progress-shell"><div class="progress" id="progress"></div></div>
+<main class="lesson">
+<section class="slide active" data-step="0">
+ <div class="hero">
+  <div><div class="eyebrow">⭐ 汉字启蒙 · 第 01 课</div><h1>今天认识<br><span style="color:var(--coral)">「人」</span></h1><p class="lead">先在生活中找到人，再发现汉字「人」，最后用手指或触控笔试着画一画。</p><div class="pills"><span class="pill">看一看</span><span class="pill">听一听</span><span class="pill">画一画</span></div><button class="btn btn-main" id="start" style="margin-top:22px">开始探索 →</button></div>
+  <div class="hero-art"><svg class="family" viewBox="0 0 440 290" role="img" aria-label="一家三口卡通人物">
+   <circle cx="220" cy="145" r="125" fill="#fff" opacity=".55"/>
+   <g transform="translate(65 52)"><circle cx="62" cy="52" r="34" fill="#f2bd91"/><path d="M30 48Q31 8 66 17Q96 22 95 52Q73 29 48 37Z" fill="#604a42"/><circle cx="50" cy="54" r="4" fill="#29364a"/><circle cx="74" cy="54" r="4" fill="#29364a"/><path d="M54 69Q62 77 72 68" fill="none" stroke="#a85e50" stroke-width="3"/><path d="M23 103Q62 80 101 103L112 198H12Z" fill="#79a9ed"/><path d="M25 190L12 230M98 190L110 230" stroke="#34445b" stroke-width="13" stroke-linecap="round"/></g>
+   <g transform="translate(265 45)"><circle cx="56" cy="55" r="34" fill="#f4c69d"/><path d="M22 55Q12 13 56 12Q98 10 91 57Q77 30 35 38Z" fill="#493a39"/><circle cx="44" cy="57" r="4" fill="#29364a"/><circle cx="68" cy="57" r="4" fill="#29364a"/><path d="M47 72Q56 80 67 72" fill="none" stroke="#a85e50" stroke-width="3"/><path d="M17 108Q56 85 95 108L107 194H5Z" fill="#f07862"/><path d="M24 190L18 228M88 190L98 228" stroke="#34445b" stroke-width="13" stroke-linecap="round"/></g>
+   <g transform="translate(170 135) scale(.72)"><circle cx="62" cy="52" r="34" fill="#f3c59d"/><path d="M28 49Q27 13 63 17Q92 20 96 50Q72 29 46 37Z" fill="#624c3f"/><circle cx="50" cy="54" r="4" fill="#29364a"/><circle cx="74" cy="54" r="4" fill="#29364a"/><path d="M53 69Q62 78 72 68" fill="none" stroke="#a85e50" stroke-width="3"/><path d="M20 105Q62 82 103 105L112 198H12Z" fill="#62c6b5"/><path d="M25 190L18 230M98 190L105 230" stroke="#34445b" stroke-width="13" stroke-linecap="round"/></g>
+   <path d="M28 254Q220 226 412 254" fill="none" stroke="#e7c98f" stroke-width="5" stroke-linecap="round"/>
+  </svg></div>
+ </div>
+ <div class="parent" id="p0">先用家庭照片、绘本或玩偶聊“人”。本课不要求孩子抄写。</div>
+</section>
+<section class="slide" data-step="1">
+ <div class="eyebrow">第一站 · 生活中发现</div><h2>谁是「人」？</h2><p class="lead">爸爸、妈妈和小朋友，都是人。点一点熟悉的人物，听一听名字。</p>
+ <div class="grid3"><button class="tile" data-person="爸爸"><span class="emoji">👨</span><strong>爸爸</strong><small>是一个人</small></button><button class="tile" data-person="妈妈"><span class="emoji">👩</span><strong>妈妈</strong><small>也是一个人</small></button><button class="tile" data-person="小朋友"><span class="emoji">🧒</span><strong>小朋友</strong><small>你也是人</small></button></div>
+ <div class="note">亲子任务：让孩子指一指家里的每个人，说说他们是谁。家长自然补充：“爸爸是人。”</div><div class="parent" id="p1">尽量使用真实家庭照片。不要连续提问考孩子，重点是把“人”与生活中的人物联系起来。</div>
+</section>
+<section class="slide" data-step="2">
+ <div class="eyebrow">第二站 · 发现字形</div><h2>汉字「人」长什么样？</h2><p class="lead">这个字读作 rén，表示人。先整体观察，不用急着写。</p>
+ <div class="two-col"><div class="glyph-card"><svg class="glyph-svg" viewBox="0 0 420 340" role="img" aria-label="汉字人，第一笔撇起笔高于第二笔"><path class="glyph-stroke" d="M207 38 C202 88 155 185 82 272"/><path class="glyph-stroke" d="M213 67 C230 132 280 210 344 272"/></svg></div><div><div style="font-size:30px;font-weight:950">人 · rén <button class="btn btn-soft" id="saychar">🔊 听读音</button></div><p class="lead">观察上面：第一笔撇的起笔更高，向左下方伸展；第二笔捺从上端附近起笔，向右下方伸展。</p><div class="note">小观察：两笔像两条向外伸展的小路。请孩子用手指在空中比一比。</div></div></div>
+ <div class="parent" id="p2">这里采用“左撇起笔更高、右捺稍低起笔”的示意字形，方便孩子观察出头和笔画方向。真实书写时以规范字帖和学校书写规范为准。</div>
+</section>
+<section class="slide" data-step="3">
+ <div class="eyebrow">第三站 · 触屏写一写</div><h2>用手指或触控笔，画出「人」</h2><p class="lead">先描着灰色笔画走一遍，再试试自己画。大屏幕更适合横过来使用。</p>
+ <div class="practice-layout">
+  <div class="practice-info"><div class="note"><b>第一笔：撇</b><br>从上方向左下方画。<br><b>第二笔：捺</b><br>从上端附近向右下方画。</div><div class="mode-switch" role="group" aria-label="书写模式"><button class="active" id="traceMode">跟着描</button><button id="freeMode">自己画</button></div><div class="note" id="modeHint">灰色虚线是路线提示。用手指或触控笔沿着它慢慢走。</div><div class="feedback" id="writeFeedback" aria-live="polite">不用写得很像，愿意尝试就很棒！</div></div>
+  <div class="pad-wrap"><div class="pad-head"><span>我的小画板</span><span style="color:var(--muted);font-weight:700">触摸 / Apple Pencil / 触控笔</span></div>
+   <div class="pad" id="pad"><svg id="guide" viewBox="0 0 360 300" preserveAspectRatio="none" aria-hidden="true"><path class="guide-path" d="M180 32 C174 85 135 166 70 248"/><path class="guide-path" d="M190 64 C208 125 255 195 300 248"/></svg><canvas id="drawCanvas" aria-label="汉字书写画板"></canvas></div>
+   <div class="pad-tools"><button class="btn btn-soft" id="clear">清空重写</button><button class="btn btn-soft" id="toggleGuide">隐藏提示线</button><button class="btn btn-green" id="doneDraw">我画好了 ✓</button></div>
+  </div>
+ </div>
+ <div class="parent" id="p3">建议先用手指描一遍，再让孩子自由画线条。3–4岁阶段重点是手眼协调、方向感和握笔兴趣，不以笔画标准或写得像不像评分。不要强迫练字。</div>
+</section>
+<section class="slide" data-step="4">
+ <div class="eyebrow">第四站 · 小小挑战</div><h2>谁是「人」？</h2><p class="lead">仔细看一看，点出一个人。</p>
+ <div class="quiz"><button class="tile" data-answer="yes"><span class="emoji">🧒</span><strong>小朋友</strong></button><button class="tile" data-answer="no"><span class="emoji">🐶</span><strong>小狗</strong></button><button class="tile" data-answer="no"><span class="emoji">🚗</span><strong>汽车</strong></button></div>
+ <div class="feedback" id="quizFeedback">选一个你认为是人的图片吧！</div><div class="note">结束后去家里找一找：还有哪些人？下次在绘本里看到「人」，也认一认。</div><div class="parent" id="p4">答错时给提示，不直接批评。孩子能在不同场景里认出“人”，比能跟读更重要。</div>
+</section>
+</main>
+<footer class="footer"><button class="btn btn-soft" id="prev" disabled>← 上一步</button><span id="counter">第 1 / 5 站</span><button class="btn btn-main" id="next">下一步 →</button></footer>
 </div>
 <script>
 (function(){
-  var slides=[].slice.call(document.querySelectorAll('.slide'));
-  var progress=document.getElementById('progress');
-  var stepCount=document.getElementById('stepCount');
-  var prev=document.getElementById('prev');
-  var next=document.getElementById('next');
-  var current=0;
-  var soundOn=true;
-  var quizDone=false;
-
-  function speak(text){
-    if(!soundOn || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    var utterance=new SpeechSynthesisUtterance(text);
-    utterance.lang='zh-CN';
-    utterance.rate=0.82;
-    window.speechSynthesis.speak(utterance);
-  }
-  function showStep(n){
-    current=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach(function(slide,i){slide.classList.toggle('active',i===current);});
-    progress.style.width=((current+1)/slides.length*100)+'%';
-    stepCount.textContent='第 '+(current+1)+' / '+slides.length+' 站';
-    prev.disabled=current===0;
-    prev.style.opacity=current===0?'.4':'1';
-    next.textContent=current===slides.length-1?'已完成 ✓':'下一步 →';
-    if(current===3){resetStrokes();}
-  }
-  function resetStrokes(){
-    var a=document.getElementById('strokeLeft'),b=document.getElementById('strokeRight');
-    a.classList.remove('draw');b.classList.remove('draw');
-    a.style.strokeDashoffset='360';b.style.strokeDashoffset='360';
-  }
-  function drawOne(which){
-    var a=document.getElementById('strokeLeft'),b=document.getElementById('strokeRight');
-    resetStrokes();
-    void a.getBoundingClientRect();
-    if(which===1){a.classList.add('draw');}
-    if(which===2){a.style.strokeDashoffset='0';b.classList.add('draw');}
-    if(which===3){a.classList.add('draw');b.classList.add('draw');}
-  }
-  prev.addEventListener('click',function(){showStep(current-1);});
-  next.addEventListener('click',function(){if(current<slides.length-1)showStep(current+1);});
-  document.querySelectorAll('[data-next]').forEach(function(el){el.addEventListener('click',function(){showStep(current+1);});});
-  document.getElementById('soundToggle').addEventListener('click',function(){
-    soundOn=!soundOn;this.textContent=soundOn?'🔊 语音':'🔇 静音';
-    if(!soundOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
-  });
-  document.getElementById('parentToggle').addEventListener('click',function(){
-    document.querySelectorAll('.parent-panel').forEach(function(panel){panel.classList.toggle('show');});
-  });
-  document.querySelectorAll('[data-say]').forEach(function(btn){btn.addEventListener('click',function(){speak(this.getAttribute('data-say'));});});
-  document.querySelectorAll('[data-speak]').forEach(function(btn){btn.addEventListener('click',function(){speak(this.getAttribute('data-speak'));});});
-  document.getElementById('playStrokes').addEventListener('click',function(){drawOne(3);speak('先撇，再捺。人。');});
-  document.getElementById('firstStroke').addEventListener('click',function(){drawOne(1);speak('第一笔，撇。');});
-  document.getElementById('secondStroke').addEventListener('click',function(){drawOne(2);speak('第二笔，捺。');});
-  document.querySelectorAll('.word').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      this.classList.add('found');
-      document.getElementById('wordFeedback').textContent='找到了！这个词语里有「人」。';
-      speak(this.textContent);
-    });
-  });
-  document.querySelectorAll('.quiz-option').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var feedback=document.getElementById('quizFeedback');
-      if(this.getAttribute('data-answer')==='yes'){
-        document.querySelectorAll('.quiz-option').forEach(function(x){x.classList.remove('wrong');});
-        this.classList.add('correct');
-        feedback.textContent='答对啦！小朋友是人。你获得一颗星星！ ⭐';
-        quizDone=true;speak('答对啦，小朋友是人。');
-      }else{
-        this.classList.add('wrong');
-        feedback.textContent='再想一想：谁和我们一样，是一个人呢？';
-        speak('再想一想哦。');
-      }
-    });
-  });
-  document.getElementById('restart').addEventListener('click',function(){
-    document.querySelectorAll('.word').forEach(function(x){x.classList.remove('found');});
-    document.querySelectorAll('.quiz-option').forEach(function(x){x.classList.remove('wrong','correct');});
-    document.getElementById('quizFeedback').textContent='选一个你认为是人的图片吧！';
-    document.getElementById('wordFeedback').textContent='小任务：点一张卡，听家长读一读，再找到红色的「人」。';
-    quizDone=false;showStep(0);
-  });
-  showStep(0);
+ const slides=[...document.querySelectorAll('.slide')],progress=document.getElementById('progress'),counter=document.getElementById('counter'),prev=document.getElementById('prev'),next=document.getElementById('next');
+ let step=0,soundOn=true,guideOn=true,mode='trace';
+ const speak=t=>{if(soundOn&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.82;speechSynthesis.speak(u)}};
+ function show(n){step=Math.max(0,Math.min(4,n));slides.forEach((s,i)=>s.classList.toggle('active',i===step));progress.style.width=((step+1)/5*100)+'%';counter.textContent='第 '+(step+1)+' / 5 站';prev.disabled=step===0;next.disabled=step===4;next.textContent=step===4?'完成 ✓':'下一步 →';if(step===3)resizeCanvas();}
+ document.getElementById('start').onclick=()=>show(1);prev.onclick=()=>show(step-1);next.onclick=()=>show(step+1);
+ document.getElementById('sound').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'🔊 语音':'🔇 静音';if(!soundOn&&'speechSynthesis'in window)speechSynthesis.cancel()};
+ document.getElementById('parents').onclick=()=>document.querySelectorAll('.parent').forEach(x=>x.classList.toggle('show'));
+ document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>{b.classList.add('selected');speak(b.dataset.person)});
+ document.getElementById('saychar').onclick=()=>speak('人，rén');
+ document.querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{const f=document.getElementById('quizFeedback');document.querySelectorAll('[data-answer]').forEach(x=>x.classList.remove('selected'));if(b.dataset.answer==='yes'){b.classList.add('selected');f.textContent='答对啦！小朋友是人。⭐';speak('答对啦，小朋友是人。')}else{b.classList.add('selected');f.textContent='再想一想：谁和我们一样，是一个人呢？';speak('再想一想哦')}});
+ const canvas=document.getElementById('drawCanvas'),pad=document.getElementById('pad'),ctx=canvas.getContext('2d');let drawing=false,last=null;
+ function resizeCanvas(){const r=pad.getBoundingClientRect(),dpr=Math.max(1,window.devicePixelRatio||1);const old=document.createElement('canvas');old.width=canvas.width;old.height=canvas.height;if(canvas.width&&canvas.height)old.getContext('2d').drawImage(canvas,0,0);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#e97860';ctx.lineWidth=13;if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,r.width,r.height);}
+ function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
+ canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;last=point(e);ctx.beginPath();ctx.arc(last.x,last.y,6,0,Math.PI*2);ctx.fillStyle='#e97860';ctx.fill();});
+ canvas.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.lineWidth=e.pointerType==='pen'?10:14;ctx.stroke();last=p;});
+ const stop=()=>{drawing=false;last=null};canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);canvas.addEventListener('lostpointercapture',stop);
+ document.getElementById('clear').onclick=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);document.getElementById('writeFeedback').textContent='画板清空啦，再试一次！'};
+ document.getElementById('toggleGuide').onclick=function(){guideOn=!guideOn;document.getElementById('guide').style.display=guideOn?'block':'none';this.textContent=guideOn?'隐藏提示线':'显示提示线'};
+ function setMode(m){mode=m;document.getElementById('traceMode').classList.toggle('active',m==='trace');document.getElementById('freeMode').classList.toggle('active',m==='free');guideOn=m==='trace';document.getElementById('guide').style.display=guideOn?'block':'none';document.getElementById('toggleGuide').textContent=guideOn?'隐藏提示线':'显示提示线';document.getElementById('modeHint').textContent=m==='trace'?'灰色虚线是路线提示。用手指或触控笔沿着它慢慢走。':'现在没有提示线，试着自己画出两笔。';ctx.clearRect(0,0,canvas.width,canvas.height);}
+ document.getElementById('traceMode').onclick=()=>setMode('trace');document.getElementById('freeMode').onclick=()=>setMode('free');
+ document.getElementById('doneDraw').onclick=()=>{document.getElementById('writeFeedback').textContent='画得真认真！今天完成啦，不用追求一模一样。⭐';speak('画得真认真，今天完成啦。')};
+ window.addEventListener('resize',()=>{if(step===3)resizeCanvas()});
+ show(0);
 })();
 </script>
 </body>
