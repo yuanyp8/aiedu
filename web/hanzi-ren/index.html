@@ -212,12 +212,12 @@ h3{font-size:21px;margin:0 0 8px}
 <section class="slide" data-step="3">
  <div class="kicker">03 · 字形时间机器</div><h2>一幅小图画，怎样变成一个字？</h2><p class="lead">点下面的时间站，看看不同年代的人怎样写「人」。重点观察：字形在变化，但它一直表示“人”。</p>
  <div class="timeline" id="timeline">
-  <button class="timebtn active" data-era="0"><span class="mini">𐂷</span>甲骨文</button>
-  <button class="timebtn" data-era="1"><span class="mini">𐤀</span>金文</button>
-  <button class="timebtn" data-era="2"><span class="mini">人</span>战国文字</button>
-  <button class="timebtn" data-era="3"><span class="mini">𠆢</span>小篆</button>
-  <button class="timebtn" data-era="4"><span class="mini">人</span>隶书</button>
-  <button class="timebtn" data-era="5"><span class="mini">人</span>楷书</button>
+  <button class="timebtn active" data-era="0"><span class="mini">刻</span>甲骨文</button>
+  <button class="timebtn" data-era="1"><span class="mini">铜</span>金文</button>
+  <button class="timebtn" data-era="2"><span class="mini">变</span>战国文字</button>
+  <button class="timebtn" data-era="3"><span class="mini">篆</span>小篆</button>
+  <button class="timebtn" data-era="4"><span class="mini">隶</span>隶书</button>
+  <button class="timebtn" data-era="5"><span class="mini">楷</span>楷书</button>
  </div>
  <div class="timeline-view">
   <div class="timeline-glyph" id="eraGlyph">
@@ -342,7 +342,7 @@ h3{font-size:21px;margin:0 0 8px}
  function setEra(i){const e=eras[i];document.querySelectorAll('.timebtn').forEach((b,n)=>b.classList.toggle('active',n===i));document.getElementById('eraGlyph').innerHTML=e.svg;document.getElementById('eraMeta').textContent=e.meta;document.getElementById('eraTitle').textContent=e.name;document.getElementById('eraText').textContent=e.text;document.getElementById('eraQuestion').textContent=e.q;}
  document.querySelectorAll('[data-era]').forEach(b=>b.onclick=()=>setEra(Number(b.dataset.era)));setEra(0);
  document.getElementById('playStrokes').onclick=()=>animateStrokes(3);document.getElementById('playFirst').onclick=()=>animateStrokes(1);document.getElementById('playSecond').onclick=()=>animateStrokes(2);
- function animateStrokes(which){const a=document.getElementById('strokeOne'),b=document.getElementById('strokeTwo');[a,b].forEach(x=>{x.style.transition='none';x.style.strokeDashoffset='360'});void a.getBoundingClientRect();a.style.transition='stroke-dashoffset 1.25s ease';b.style.transition='stroke-dashoffset 1.25s ease .25s';if(which===1||which===3)a.style.strokeDashoffset='0';if(which===2){a.style.strokeDashoffset='0';b.style.strokeDashoffset='0'}if(which===3)b.style.strokeDashoffset='0';speak(which===1?'第一笔，撇。':which===2?'先看撇，再看第二笔，捺。':'先撇，后捺。人。');}
+ function animateStrokes(which){const a=document.getElementById('strokeOne'),b=document.getElementById('strokeTwo');[a,b].forEach(x=>{x.style.transition='none';x.style.strokeDashoffset='360'});void a.getBoundingClientRect();a.style.transition='stroke-dashoffset 1.25s ease';b.style.transition='stroke-dashoffset 1.25s ease .25s';if(which===1){a.style.strokeDashoffset='0'}else if(which===2){a.style.transition='none';a.style.strokeDashoffset='0';void a.getBoundingClientRect();b.style.transition='stroke-dashoffset 1.25s ease';b.style.strokeDashoffset='0'}else{a.style.strokeDashoffset='0';b.style.strokeDashoffset='0'}speak(which===1?'第一笔，撇。':which===2?'先看撇，再看第二笔，捺。':'先撇，后捺。人。');}
  canvas=document.getElementById('drawCanvas');ctx=canvas.getContext('2d');const pad=document.getElementById('pad');
  function resizeCanvas(){if(!canvas||!pad)return;const r=pad.getBoundingClientRect();if(!r.width||!r.height)return;const dpr=Math.max(1,window.devicePixelRatio||1);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#c9674f';}
  function point(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
